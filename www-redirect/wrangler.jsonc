@@ -1,0 +1,2 @@
+{ "name": "buckeyegym-www-redirect", "main": "index.js", "compatibility_date": "2026-08-05",
+  "routes": [ { "pattern": "www.buckeyegym.com/*", "zone_name": "buckeyegym.com" } ] }

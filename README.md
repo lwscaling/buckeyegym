@@ -8,3 +8,5 @@ Static website for Buckeye Gym in Tallmadge, Ohio (buckeyegym.com). Plain HTML, 
 
 Source of truth for edits: `OS/active/website-skill/2026-12-20/builds/buckeye-gym/_build.py` (regenerates the HTML into v2/), then copy v2 into `site/`.
 The previous Next.js version is tagged `nextjs-site-before-static`.
+
+www.buckeyegym.com 301-redirects to buckeyegym.com via the `buckeyegym-www-redirect` Worker (`www-redirect/`, deploy with `cd www-redirect && npx wrangler deploy`).
