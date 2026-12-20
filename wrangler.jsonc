@@ -3,7 +3,7 @@
   "name": "buckeyegym",
   "compatibility_date": "2026-08-05",
   "assets": {
-    "directory": "./out",
+    "directory": "./site",
     "not_found_handling": "404-page"
   }
 }
