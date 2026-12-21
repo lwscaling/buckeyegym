@@ -200,7 +200,7 @@ address { font-style: normal; margin-bottom: var(--s1); }
 @media (max-width: 899px) { .nav__links { display: none !important; } }
 
 /* hero contrast (Leo: more shadow) */
-.hero__shade { background: linear-gradient(to top, rgba(12,12,12,0.98) 0%, rgba(12,12,12,0.85) 38%, rgba(12,12,12,0.45) 70%, rgba(12,12,12,0.25) 100%), linear-gradient(to right, rgba(12,12,12,0.6), transparent 65%); }
+.hero__shade { background: linear-gradient(to top, rgba(12,12,12,0.97) 0%, rgba(12,12,12,0.8) 34%, rgba(12,12,12,0.2) 62%, rgba(12,12,12,0) 100%), linear-gradient(to right, rgba(12,12,12,0.45), transparent 60%); }
 .hero__title, .phero__title { text-shadow: 0 4px 0 rgba(0,0,0,0.55), 0 10px 40px rgba(0,0,0,0.8); }
 .hero__offer, .phero__lead { text-shadow: 0 2px 14px rgba(0,0,0,0.9); }
 
@@ -388,3 +388,11 @@ p, li, dd, blockquote { text-wrap: pretty; }
 a[href^="tel"] { white-space: nowrap; }
 .phero__lead span { display: inline-block; }
 .phero__img--top { object-position: center top; }
+
+/* hero: live open status above the offer, photo shows the mural + red room on phones */
+.hero__open { display: inline-flex; align-items: center; gap: 0.55rem; margin-top: var(--s3); font-weight: 600; font-size: clamp(1rem, 0.5vw + 0.95rem, 1.2rem); text-shadow: 0 2px 14px rgba(0,0,0,0.9); }
+.hero__open:empty { display: none; }
+.hero__open::before { content: ""; width: 0.6rem; height: 0.6rem; border-radius: 50%; background: #2fd16b; box-shadow: 0 0 0 4px rgba(47,209,107,0.22); }
+.hero__open.is-closed::before { background: var(--steel); box-shadow: none; }
+.hero__open + .hero__offer { margin-top: var(--s1); }
+@media (max-width: 767px) { .hero__img { object-position: 36% 50%; } }

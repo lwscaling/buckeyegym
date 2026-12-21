@@ -8,7 +8,9 @@
   const mins = (parseInt(get('hour'), 10) % 24) * 60 + parseInt(get('minute'), 10);
   const [o, c] = hours[day];
   const open = mins >= o && mins < c;
-  document.querySelectorAll('[data-open]').forEach((el) => { el.textContent = open ? 'Open now, till ' + (label[day] || '9pm') : 'Closed right now'; });
+  const fmt = (m) => { const h = Math.floor(m / 60), mm = m % 60, h12 = ((h + 11) % 12) + 1; return h12 + (mm ? ':' + String(mm).padStart(2, '0') : '') + (h < 12 ? 'am' : 'pm'); };
+  const next = mins < o ? 'opens ' + fmt(o) : 'opens ' + fmt(hours[(day + 1) % 7][0]) + ' tomorrow';
+  document.querySelectorAll('[data-open]').forEach((el) => { el.textContent = open ? 'Open now, till ' + (label[day] || '9pm') : 'Closed now, ' + next; el.classList.toggle('is-closed', !open); });
   document.querySelectorAll('.hours [data-days]').forEach((d) => { if (d.dataset.days.split(',').map(Number).includes(day)) d.classList.add('is-today'); });
 })();
 
@@ -98,7 +100,7 @@ window.addEventListener('DOMContentLoaded', () => {
     const heroImg = $('.hero__img') || $('.phero__img');
     if (heroImg) intro.from(heroImg, { scale: 1.2, duration: 1.6 }, loader && !seen ? '-=0.55' : 0);
     intro.from('.nav > *', { y: -20, autoAlpha: 0, stagger: 0.06, duration: 0.5 }, '<0.1')
-      .from('.hero__offer, .hero__cta, .phero__lead', { y: 24, autoAlpha: 0, stagger: 0.08, duration: 0.6 }, '<0.2');
+      .from('.hero__open, .hero__offer, .hero__cta, .phero__lead', { y: 24, autoAlpha: 0, stagger: 0.08, duration: 0.6 }, '<0.2');
 
     const title = $('.hero__title') || $('.phero__title');
     if (title) SplitText.create(title, {
