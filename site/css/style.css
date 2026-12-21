@@ -395,4 +395,4 @@ a[href^="tel"] { white-space: nowrap; }
 .hero__open::before { content: ""; width: 0.6rem; height: 0.6rem; border-radius: 50%; background: #2fd16b; box-shadow: 0 0 0 4px rgba(47,209,107,0.22); }
 .hero__open.is-closed::before { background: var(--steel); box-shadow: none; }
 .hero__open + .hero__offer { margin-top: var(--s1); }
-@media (max-width: 767px) { .hero__img { object-position: 36% 50%; } }
+@media (max-width: 767px) { .hero__img { object-position: 36% 50%; } video.hero__img { object-position: 50% 50%; } }
