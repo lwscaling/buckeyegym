@@ -12,6 +12,16 @@
   document.querySelectorAll('.hours [data-days]').forEach((d) => { if (d.dataset.days.split(',').map(Number).includes(day)) d.classList.add('is-today'); });
 })();
 
+/* phone action bar: hidden on top of a hero (the hero has the same buttons), shows once you scroll */
+(function bar() {
+  const el = document.querySelector('.bar');
+  if (!el) return;
+  if (!document.querySelector('.hero, .phero')) { el.classList.remove('is-off'); return; }
+  const set = () => el.classList.toggle('is-off', window.scrollY <= 40);
+  set();
+  window.addEventListener('scroll', set, { passive: true });
+})();
+
 /* mobile menu */
 (function menu() {
   const btn = document.querySelector('.nav__menu');
@@ -99,12 +109,8 @@ window.addEventListener('DOMContentLoaded', () => {
     if (heroImg) gsap.to(heroImg, { yPercent: 12, ease: 'none', scrollTrigger: { trigger: heroImg.parentElement, start: 'top top', end: 'bottom top', scrub: true } });
 
 
-    // Marquee follows scroll direction
-    if ($('.marquee__inner')) {
-      const loop = gsap.to('.marquee__inner', { xPercent: -50, repeat: -1, duration: 28, ease: 'none' });
-      loop.totalTime(loop.duration() * 100);
-      ScrollTrigger.create({ onUpdate: (self) => gsap.to(loop, { timeScale: self.direction, duration: 0.3, overwrite: true }) });
-    }
+    // Marquee: one direction, never stops
+    if ($('.marquee__inner')) gsap.to('.marquee__inner', { xPercent: -50, repeat: -1, duration: 28, ease: 'none' });
 
     // Story: 1985 slides across, copy rises
     if ($('.story')) {

@@ -378,6 +378,9 @@ p, li, dd, blockquote { text-wrap: pretty; }
 .bar { height: auto; grid-template-columns: auto 1fr; gap: 0.6rem; padding: 0.6rem var(--gutter) calc(0.6rem + env(safe-area-inset-bottom)); background: var(--ground); border-top: 1px solid var(--rule); }
 .bar a { min-height: 50px; padding: 0 1.3rem; background: var(--panel); }
 .bar .bar__main { clip-path: polygon(0 0, 100% 0, 100% calc(100% - 10px), calc(100% - 10px) 100%, 0 100%); }
+.bar { transition: transform 0.3s ease, visibility 0.3s; }
+.js .bar.is-off { transform: translateY(100%); visibility: hidden; }
+@media (prefers-reduced-motion: reduce) { .bar { transition: none; } }
 .foot { padding-bottom: calc(var(--s8) + 80px); }
 @media (min-width: 768px) { .foot { padding-bottom: var(--s8); } }
 a[href^="tel"] { white-space: nowrap; }
