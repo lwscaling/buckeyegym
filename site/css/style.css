@@ -345,7 +345,9 @@ address { font-style: normal; margin-bottom: var(--s1); }
 
 /* footer */
 .foot__top { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s4); }
-.foot__motto span { color: var(--red); }
+.foot__motto { max-width: none; font-size: clamp(1.4rem, 6.8vw, 4.5rem); }
+.foot__motto span { display: block; white-space: nowrap; }
+.foot__motto span:last-child { color: var(--red); }
 .foot__cols { display: grid; gap: var(--s4); margin-top: var(--s6); }
 .foot__cols > div { display: grid; gap: 0.35rem; align-content: start; color: var(--steel); }
 .foot__cols h3 { font-size: 1.4rem; color: var(--ink); margin-bottom: var(--s1); }
