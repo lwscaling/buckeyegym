@@ -24,6 +24,9 @@
   window.addEventListener('scroll', set, { passive: true });
 })();
 
+/* hero video: still poster for reduced motion */
+document.querySelectorAll('video.hero__img').forEach((v) => { if (matchMedia('(prefers-reduced-motion: reduce)').matches) { v.removeAttribute('autoplay'); v.pause(); } });
+
 /* mobile menu */
 (function menu() {
   const btn = document.querySelector('.nav__menu');
