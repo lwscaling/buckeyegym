@@ -396,3 +396,5 @@ a[href^="tel"] { white-space: nowrap; }
 .hero__open.is-closed::before { background: var(--steel); box-shadow: none; }
 .hero__open + .hero__offer { margin-top: var(--s1); }
 @media (max-width: 767px) { .hero__img { object-position: 36% 50%; } video.hero__img { object-position: 50% 50%; } }
+.reviews__count { margin-top: var(--s1); color: var(--steel); font-weight: 600; display: flex; align-items: center; gap: 0.6rem; }
+.reviews__count .stars { color: var(--red); letter-spacing: 0.12em; font-size: 1.15rem; }
