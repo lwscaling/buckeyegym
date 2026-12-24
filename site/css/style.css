@@ -11,13 +11,13 @@
   --display: "Anton", Impact, "Arial Narrow", sans-serif;
   --body: "Barlow", system-ui, sans-serif;
   --s1: 0.5rem; --s2: 1rem; --s3: 1.5rem; --s4: 2rem; --s6: 3rem; --s8: 4rem;
-  --section: clamp(5rem, 12vw, 11rem);
+  --section: clamp(4rem, 7.5vw, 7.5rem);
   --gutter: clamp(1.25rem, 4vw, 3.5rem);
   --chamfer: 14px;
   --fs-body: clamp(1.0625rem, 0.3vw + 1rem, 1.1875rem);
   --fs-h3: clamp(1.5rem, 1.6vw + 1rem, 2.25rem);
-  --fs-h2: clamp(3.5rem, 10vw, 9rem);
-  --fs-h1: clamp(3.5rem, 11.5vw, 11.5rem);
+  --fs-h2: clamp(2.3rem, 4.6vw, 5rem);
+  --fs-h1: clamp(3rem, 7.1vw, 7.9rem);
   --fs-big: clamp(3rem, 12.5vw, 13rem);
 }
 *, *::before, *::after { box-sizing: border-box; }
@@ -138,7 +138,6 @@ address { font-style: normal; margin-bottom: var(--s1); }
 
 /* footer */
 .foot { padding: var(--s8) var(--gutter) calc(var(--s8) + 64px); border-top: 1px solid var(--rule); }
-.foot__motto { font: 400 clamp(2rem, 5vw, 4.5rem)/0.95 var(--display); text-transform: uppercase; max-width: 18ch; }
 .foot__row { display: flex; flex-wrap: wrap; gap: var(--s2) var(--s4); margin-top: var(--s6); color: var(--steel); font-size: 0.92rem; }
 
 .bar { position: fixed; left: 0; right: 0; bottom: 0; z-index: 30; display: grid; grid-template-columns: 1fr 2fr; height: 60px; }
@@ -344,10 +343,6 @@ address { font-style: normal; margin-bottom: var(--s1); }
 .map iframe { width: 100%; height: min(60vh, 520px); border: 0; filter: grayscale(1) contrast(1.1); }
 
 /* footer */
-.foot__top { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s4); }
-.foot__motto { max-width: none; font-size: clamp(1.4rem, 6.8vw, 4.5rem); }
-.foot__motto span { display: block; white-space: nowrap; }
-.foot__motto span:last-child { color: var(--red); }
 .foot__cols { display: grid; gap: var(--s4); margin-top: var(--s6); }
 .foot__cols > div { display: grid; gap: 0.35rem; align-content: start; color: var(--steel); }
 .foot__cols h3 { font-size: 1.4rem; color: var(--ink); margin-bottom: var(--s1); }
@@ -398,3 +393,49 @@ a[href^="tel"] { white-space: nowrap; }
 @media (max-width: 767px) { .hero__img { object-position: 36% 50%; } video.hero__img { object-position: 50% 50%; } }
 .reviews__count { margin-top: var(--s1); color: var(--steel); font-weight: 600; display: flex; align-items: center; gap: 0.6rem; }
 .reviews__count .stars { color: var(--red); letter-spacing: 0.12em; font-size: 1.15rem; }
+
+/* hero v3 (Leo, Dec 24): both headline lines share one width like a sign, info left, buttons right */
+.hero { min-height: 90svh; --t: min(5.6vw, 11svh, 6.25rem); }
+.hero__title { font-size: var(--t); line-height: 1; text-shadow: 0 4px 0 rgba(0,0,0,0.55); }
+.hero__title span { line-height: 0.98; }
+.hero__title .hero__name { font-size: 1.271em; }
+.hero__title .hero__town { padding-bottom: 0.1em; }
+.hero__body { padding-bottom: var(--s6); }
+.hero__info { margin-top: var(--s2); }
+.hero__open { margin-top: 0; }
+@media (max-width: 767px) { .hero { --t: 9.6vw; } .hero__title { font-size: var(--t); } }
+@media (min-width: 900px) {
+  .hero__body { display: grid; grid-template-columns: 1fr auto; align-items: end; column-gap: var(--s6); }
+  .hero__title { grid-column: 1 / -1; }
+  .hero__cta { margin-top: 0; }
+}
+
+/* footer: mascot sits next to the columns */
+.foot__cols { margin-top: 0; }
+.foot__cols .mascot--big { width: 110px; }
+@media (min-width: 768px) { .foot__cols { grid-template-columns: auto repeat(3, 1fr); column-gap: var(--s6); } .foot__cols .mascot--big { width: clamp(110px, 12vw, 170px); } }
+.foot__row { align-items: center; }
+
+/* built by LW Scaling: white plate slides in, lion steps up */
+.lw { margin-left: auto; position: relative; isolation: isolate; overflow: hidden; display: inline-flex; align-items: center; gap: 0.5rem; min-height: 54px; padding: 0 1.3rem 0 1rem; background: var(--panel); color: var(--ink); text-decoration: none; clip-path: polygon(0 0, 100% 0, 100% calc(100% - var(--chamfer)), calc(100% - var(--chamfer)) 100%, 0 100%); transition: color 0.25s ease; }
+.lw::before { content: ""; position: absolute; inset: 0; z-index: -1; background: var(--ink); transform: translateX(-101%); transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1); }
+.lw__lion { width: 27px; aspect-ratio: 87.43 / 100; margin-right: 0.2rem; background: currentColor; -webkit-mask: url(../img/lw-lion.svg) center / contain no-repeat; mask: url(../img/lw-lion.svg) center / contain no-repeat; transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1); }
+.lw__name { font: 400 1.25rem/1 var(--display); text-transform: uppercase; }
+.lw:focus-visible { outline-offset: -4px; }
+.lw:hover, .lw:focus-visible { color: var(--ground); }
+.lw:hover::before, .lw:focus-visible::before { transform: none; }
+.lw:hover .lw__lion, .lw:focus-visible .lw__lion { transform: scale(1.22) rotate(-6deg); }
+@media (prefers-reduced-motion: reduce) { .lw, .lw::before, .lw__lion { transition: none; } }
+
+/* one type scale (Leo, Dec 24): hero headline is the biggest, sections one step down, strip stays quiet. The big word bands and the motto stay HUGE (Leo: "the big word sections was better") */
+.marquee { padding: 0.9rem 0; }
+.marquee__inner span { font-size: clamp(1.1rem, 1.5vw, 1.45rem); padding-right: 3rem; }
+.story__year { font-size: clamp(8rem, 24vw, 23rem); }
+.panel b { font-size: clamp(3rem, 4.2vw, 4.25rem); }
+.shot--more span { font-size: clamp(2rem, 3.2vw, 3.2rem); }
+.area .h2, .area__head .h2 { font-size: var(--fs-h2); }
+.coach { align-content: start; }
+.story .h2 { max-width: 14ch; }
+/* 1985 sits behind the headline, never behind the paragraph */
+.story__year { right: auto; left: var(--gutter); }
+@media (max-width: 899px) { .story__year { top: calc(var(--section) - 0.08em); transform: none; font-size: 7.4rem; } }

@@ -115,11 +115,11 @@ window.addEventListener('DOMContentLoaded', () => {
 
 
     // Marquee: one direction, never stops
-    if ($('.marquee__inner')) gsap.to('.marquee__inner', { xPercent: -50, repeat: -1, duration: 28, ease: 'none' });
+    if ($('.marquee__inner')) gsap.to('.marquee__inner', { xPercent: -50, repeat: -1, duration: 85, ease: 'none' });
 
     // Story: 1985 slides across, copy rises
     if ($('.story')) {
-      gsap.fromTo('.story__year', { xPercent: 30 }, { xPercent: -10, ease: 'none', scrollTrigger: { trigger: '.story', start: 'top bottom', end: 'bottom top', scrub: true } });
+      gsap.fromTo('.story__year', { xPercent: -14 }, { xPercent: 6, ease: 'none', scrollTrigger: { trigger: '.story', start: 'top bottom', end: 'bottom top', scrub: true } });
       gsap.from('.story .h2, .story__text p', { y: 50, autoAlpha: 0, stagger: 0.12, duration: 0.9, ease: 'power3.out', scrollTrigger: { trigger: '.story', start: 'top 75%' } });
     }
 
